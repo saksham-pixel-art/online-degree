@@ -1,0 +1,13 @@
+# Never upload secrets or local-only data to Vercel
+.env
+.env.local
+credentials/
+data/
+
+# Installed fresh by Vercel from package.json
+node_modules/
+
+# Misc
+*.log
+.DS_Store
+Thumbs.db

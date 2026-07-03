@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f3a63"/>
+      <stop offset="1" stop-color="#0a2a45"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2cc0ad"/>
+      <stop offset="1" stop-color="#12928f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="120" r="260" fill="#1580b0" opacity="0.28"/>
+  <circle cx="150" cy="560" r="220" fill="#2cc0ad" opacity="0.16"/>
+  <path fill="url(#teal)" d="M120 150 60 180l60 30 42-21v33h12v-45L120 150zM78 213v21c0 10.5 18.9 19 42 19s42-8.5 42-19v-21l-42 21-42-21z"/>
+  <text x="185" y="205" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="46" font-weight="700">LearnLith Consultech</text>
+  <text x="60" y="330" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="72" font-weight="800">Admissions Open 2026</text>
+  <text x="60" y="410" fill="url(#teal)" font-family="Poppins, Arial, sans-serif" font-size="60" font-weight="800">Earn Your Degree Online</text>
+  <text x="60" y="480" fill="#c9e7f2" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500">UGC-Recognized · NAAC Accredited · 100% Online · EMI Available</text>
+  <rect x="60" y="520" width="360" height="64" rx="32" fill="url(#teal)"/>
+  <text x="240" y="561" fill="#0a2a45" font-family="Poppins, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Apply Now →</text>
+</svg>
