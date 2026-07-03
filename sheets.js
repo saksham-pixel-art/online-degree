@@ -55,22 +55,32 @@ function quotedTab() {
  * @returns {null | {credentials: object} | {keyFile: string}}
  */
 function resolveCredentials() {
-  const inline = (process.env.GOOGLE_SERVICE_ACCOUNT_CREDENTIALS || '').trim();
-  if (inline) {
-    try {
-      return { credentials: JSON.parse(inline) };
-    } catch (_) {
-      return null; // malformed inline JSON
+  // 1) Inline JSON — accepted via any of these vars (a value starting with "{" is
+  //    treated as the credentials JSON itself, even if pasted into *_KEY_FILE).
+  const inlineCandidates = [
+    process.env.GOOGLE_SERVICE_ACCOUNT_CREDENTIALS,
+    process.env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE,
+    process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  ];
+  for (const raw of inlineCandidates) {
+    const v = (raw || '').trim();
+    if (v.startsWith('{')) {
+      try {
+        return { credentials: JSON.parse(v) };
+      } catch (_) {
+        /* not valid JSON — fall through to the file-path check */
+      }
     }
   }
 
+  // 2) File path (local dev) — a value that isn't JSON is treated as a path.
   const keyFile = (
     process.env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE ||
     process.env.GOOGLE_APPLICATION_CREDENTIALS ||
     ''
   ).trim();
 
-  if (keyFile) {
+  if (keyFile && !keyFile.startsWith('{')) {
     const abs = path.isAbsolute(keyFile) ? keyFile : path.join(__dirname, keyFile);
     if (fs.existsSync(abs)) return { keyFile: abs };
   }
